@@ -1,25 +1,27 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Link from "next/link";
-import { claims, getClaimBySlug } from "@/data/claims";
-import { VERDICT_LABELS } from "@/lib/verdict";
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import { getClaims, getClaimBySlug } from "@/data/claims";
+import type { Locale } from "@/i18n/routing";
 import ClaimCard from "@/components/ClaimCard";
 import ShareButton from "@/components/ShareButton";
 
 export function generateStaticParams() {
-  return claims.map((claim) => ({ slug: claim.slug }));
+  return getClaims("en").map((claim) => ({ slug: claim.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
-  const { slug } = await params;
-  const claim = getClaimBySlug(slug);
+  const { locale, slug } = await params;
+  const claim = getClaimBySlug(slug, locale as Locale);
   if (!claim) return {};
 
-  const title = `"${claim.claim}" — ${VERDICT_LABELS[claim.verdict]} | ClimateCheck`;
+  const t = await getTranslations({ locale, namespace: "Verdict" });
+  const title = `"${claim.claim}" — ${t(claim.verdict)} | ClimateCheck`;
   const description = claim.tenSecondReply;
 
   return {
@@ -33,19 +35,21 @@ export async function generateMetadata({
 export default async function ClaimPage({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }) {
-  const { slug } = await params;
-  const claim = getClaimBySlug(slug);
+  const { locale, slug } = await params;
+  const claim = getClaimBySlug(slug, locale as Locale);
 
   if (!claim) {
     notFound();
   }
 
+  const t = await getTranslations("ClaimPage");
+
   return (
     <div className="mx-auto max-w-xl px-4 py-16">
       <Link href="/" className="text-sm font-semibold text-foreground/60 hover:text-foreground">
-        ← ClimateCheck
+        {t("backLink")}
       </Link>
 
       <div className="mt-6">
@@ -55,12 +59,12 @@ export default async function ClaimPage({
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <ShareButton claim={claim} />
         <a
-          href={`https://cosediclima.vercel.app/en/claim/${claim.slug}`}
+          href={`https://cosediclima.vercel.app/${locale}/claim/${claim.slug}`}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center rounded-lg border border-white/20 px-5 py-3 text-sm font-semibold text-foreground/90 transition-colors hover:border-white/40"
         >
-          Read the full explanation →
+          {t("readFullExplanation")}
         </a>
       </div>
     </div>

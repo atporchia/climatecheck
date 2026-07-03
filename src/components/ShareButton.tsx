@@ -1,17 +1,20 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations, useLocale } from "next-intl";
 import type { ClimateClaim } from "@/data/claims";
 
 export default function ShareButton({ claim }: { claim: ClimateClaim }) {
+  const t = useTranslations("ShareButton");
+  const locale = useLocale();
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
 
   async function handleShare() {
-    const shareUrl = `${window.location.origin}/${claim.slug}`;
+    const shareUrl = `${window.location.origin}/${locale}/${claim.slug}`;
     const shareText = `"${claim.claim}"\n\n${claim.tenSecondReply}\n\n${shareUrl}`;
 
     try {
-      const imageUrl = `${window.location.origin}/api/card/${claim.slug}`;
+      const imageUrl = `${window.location.origin}/api/card/${locale}/${claim.slug}`;
       const response = await fetch(imageUrl);
       const blob = await response.blob();
       const file = new File([blob], "climatecheck.png", { type: "image/png" });
@@ -49,9 +52,9 @@ export default function ShareButton({ claim }: { claim: ClimateClaim }) {
       onClick={handleShare}
       className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-accent-strong hover:text-white"
     >
-      {status === "copied" && "Copied — paste it anywhere"}
-      {status === "failed" && "Select the text manually"}
-      {status === "idle" && "Share this card"}
+      {status === "copied" && t("copied")}
+      {status === "failed" && t("failed")}
+      {status === "idle" && t("share")}
     </button>
   );
 }

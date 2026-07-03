@@ -1,15 +1,5 @@
 import type { ClaimVerdict } from "@/data/claims";
 
-export const VERDICT_LABELS: Record<ClaimVerdict, string> = {
-  falso: "False",
-  fuorviante: "Misleading",
-  parzialmente_vero: "Partly true",
-  ritardo: "Delay tactic",
-  doomismo: "Doomism",
-  complotto: "Unfounded conspiracy",
-  falsa_equivalenza: "False equivalence",
-};
-
 export const VERDICT_STYLES: Record<ClaimVerdict, string> = {
   falso: "bg-red-500/15 text-red-300 border-red-500/40",
   fuorviante: "bg-accent/15 text-accent border-accent/40",

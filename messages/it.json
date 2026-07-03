@@ -1,0 +1,51 @@
+{
+  "Metadata": {
+    "title": "ClimateCheck — Controlla una frase prima di condividerla",
+    "description": "Incolla una frase sul clima che hai sentito. Ricevi un verdetto breve e una risposta pronta da inviare."
+  },
+  "Common": {
+    "tagline": "Il clima non è un'opinione. Controlla prima di condividere."
+  },
+  "HomePage": {
+    "heroTitle": "Il clima non è un'opinione.",
+    "heroSubtitle": "Controlla prima di condividere.",
+    "heroDescription": "Incolla una frase sul clima. Ricevi una card da rimandare indietro così com'è — verdetto breve, risposta pronta, niente trattati.",
+    "tryAClaim": "Prova con una frase che hai sentito",
+    "exampleClaims": {
+      "sempreCambiato": "Il clima è sempre cambiato.",
+      "allallCina": "E allora la Cina?",
+      "eliteScam": "È tutta una truffa delle élite."
+    },
+    "footerPre": "Uno spin-off veloce e condivisibile di",
+    "footerLink": "CoseDiClima",
+    "footerPost": ", che ha le spiegazioni complete e le fonti."
+  },
+  "SearchInput": {
+    "label": "Incolla una frase sul clima",
+    "placeholder": "Incolla una frase tipo: \"Fa freddo quindi il riscaldamento globale non esiste\"",
+    "submit": "Controlla",
+    "suggestionsIntro": "Non ho trovato una corrispondenza esatta. Forse cercavi:",
+    "noMatch": "Non ho trovato nessuna frase simile. Prova a riformulare, o scegli uno degli esempi qui sotto."
+  },
+  "ClaimPage": {
+    "backLink": "← ClimateCheck",
+    "readFullExplanation": "Leggi la spiegazione completa →"
+  },
+  "ShareButton": {
+    "copied": "Copiato — incollalo dove vuoi",
+    "failed": "Seleziona il testo manualmente",
+    "share": "Condividi questa card"
+  },
+  "Verdict": {
+    "falso": "Falso",
+    "fuorviante": "Fuorviante",
+    "parzialmente_vero": "Parzialmente vero",
+    "ritardo": "Argomento di ritardo",
+    "doomismo": "Doomismo",
+    "complotto": "Complotto senza prove",
+    "falsa_equivalenza": "Falsa equivalenza"
+  },
+  "CardImage": {
+    "tagline": "ClimateCheck"
+  }
+}

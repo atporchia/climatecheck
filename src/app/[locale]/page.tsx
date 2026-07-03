@@ -1,23 +1,25 @@
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import SearchInput from "@/components/SearchInput";
 
 const EXAMPLE_CLAIMS = [
-  { slug: "il-clima-e-sempre-cambiato", text: "The climate has always changed." },
-  { slug: "e-allora-la-cina", text: "China pollutes, so there's nothing we can do." },
-  { slug: "e-tutta-una-truffa-delle-elite", text: "It's all a scam by the elites." },
-];
+  { slug: "il-clima-e-sempre-cambiato", key: "sempreCambiato" },
+  { slug: "e-allora-la-cina", key: "allallCina" },
+  { slug: "e-tutta-una-truffa-delle-elite", key: "eliteScam" },
+] as const;
 
 export default function Home() {
+  const t = useTranslations("HomePage");
+
   return (
     <div className="mx-auto flex min-h-full max-w-2xl flex-col justify-center px-4 py-16 text-center">
       <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl">
-        Climate isn&apos;t an opinion.
+        {t("heroTitle")}
         <br />
-        <span className="text-accent">Check it before you share it.</span>
+        <span className="text-accent">{t("heroSubtitle")}</span>
       </h1>
       <p className="mx-auto mt-5 max-w-lg text-base text-foreground/80 sm:text-lg">
-        Paste a climate claim. Get a card you can actually send back — short verdict, ready
-        reply, no essay required.
+        {t("heroDescription")}
       </p>
 
       <div className="mx-auto mt-8 w-full max-w-xl text-left">
@@ -26,7 +28,7 @@ export default function Home() {
 
       <div className="mt-10">
         <p className="text-xs font-semibold uppercase tracking-wide text-foreground/40">
-          Try a claim you&apos;ve heard before
+          {t("tryAClaim")}
         </p>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
           {EXAMPLE_CLAIMS.map((claim) => (
@@ -35,23 +37,23 @@ export default function Home() {
               href={`/${claim.slug}`}
               className="rounded-xl border border-white/10 bg-white/5 p-4 text-sm font-medium transition-colors hover:border-accent/60 hover:bg-white/10"
             >
-              &ldquo;{claim.text}&rdquo;
+              &ldquo;{t(`exampleClaims.${claim.key}`)}&rdquo;
             </Link>
           ))}
         </div>
       </div>
 
       <p className="mt-16 text-xs text-foreground/40">
-        A fast, shareable spin-off of{" "}
+        {t("footerPre")}{" "}
         <a
           href="https://cosediclima.vercel.app"
           target="_blank"
           rel="noopener noreferrer"
           className="underline hover:text-foreground/70"
         >
-          CoseDiClima
+          {t("footerLink")}
         </a>
-        , which has the full explanations and sources.
+        {t("footerPost")}
       </p>
     </div>
   );

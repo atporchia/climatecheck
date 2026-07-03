@@ -1,0 +1,51 @@
+{
+  "Metadata": {
+    "title": "ClimateCheck — Check a claim before you share it",
+    "description": "Paste a climate claim you've heard. Get a short verdict and a ready reply you can actually send."
+  },
+  "Common": {
+    "tagline": "Climate isn't an opinion. Check it before you share it."
+  },
+  "HomePage": {
+    "heroTitle": "Climate isn't an opinion.",
+    "heroSubtitle": "Check it before you share it.",
+    "heroDescription": "Paste a climate claim. Get a card you can actually send back — short verdict, ready reply, no essay required.",
+    "tryAClaim": "Try a claim you've heard before",
+    "exampleClaims": {
+      "sempreCambiato": "The climate has always changed.",
+      "allallCina": "China pollutes, so there's nothing we can do.",
+      "eliteScam": "It's all a scam by the elites."
+    },
+    "footerPre": "A fast, shareable spin-off of",
+    "footerLink": "CoseDiClima",
+    "footerPost": ", which has the full explanations and sources."
+  },
+  "SearchInput": {
+    "label": "Paste a climate claim",
+    "placeholder": "Paste a claim like: \"It got cold so global warming isn't real\"",
+    "submit": "Check it",
+    "suggestionsIntro": "Not an exact match. Maybe you meant:",
+    "noMatch": "Couldn't find a similar claim yet. Try rephrasing, or pick one of the examples below."
+  },
+  "ClaimPage": {
+    "backLink": "← ClimateCheck",
+    "readFullExplanation": "Read the full explanation →"
+  },
+  "ShareButton": {
+    "copied": "Copied — paste it anywhere",
+    "failed": "Select the text manually",
+    "share": "Share this card"
+  },
+  "Verdict": {
+    "falso": "False",
+    "fuorviante": "Misleading",
+    "parzialmente_vero": "Partly true",
+    "ritardo": "Delay tactic",
+    "doomismo": "Doomism",
+    "complotto": "Unfounded conspiracy",
+    "falsa_equivalenza": "False equivalence"
+  },
+  "CardImage": {
+    "tagline": "ClimateCheck"
+  }
+}

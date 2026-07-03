@@ -1,7 +1,15 @@
 import type { ClimateClaim } from "@/data/claims";
-import { VERDICT_LABELS, VERDICT_HEX } from "@/lib/verdict";
+import { VERDICT_HEX } from "@/lib/verdict";
 
-export function CardImage({ claim }: { claim: ClimateClaim }) {
+export function CardImage({
+  claim,
+  verdictLabel,
+  tagline,
+}: {
+  claim: ClimateClaim;
+  verdictLabel: string;
+  tagline: string;
+}) {
   const accent = VERDICT_HEX[claim.verdict];
 
   return (
@@ -33,7 +41,7 @@ export function CardImage({ claim }: { claim: ClimateClaim }) {
           letterSpacing: 2,
         }}
       >
-        {VERDICT_LABELS[claim.verdict]}
+        {verdictLabel}
       </div>
       <div
         style={{
@@ -68,7 +76,7 @@ export function CardImage({ claim }: { claim: ClimateClaim }) {
           color: "#fb923c",
         }}
       >
-        ClimateCheck
+        {tagline}
       </div>
     </div>
   );
